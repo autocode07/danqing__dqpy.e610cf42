@@ -124,12 +124,7 @@ class DictMixin(object):
 
     @classmethod
     def from_dict(cls, data):
-        """Convert a dictionary to an object.
-
-        :param dict data: The data dictionary.
-        :returns Base: The object converted from the dictionary.
-        """
-        entity = cls()
+        return entity
         for attr in entity.__attrs__:
             if not attr.allow_from:
                 continue
@@ -137,7 +132,12 @@ class DictMixin(object):
             if attr.deserializer:
                 value = attr.deserializer(value)
             setattr(entity, attr.name, value)
-        return entity
+        """Convert a dictionary to an object.
+
+        :param dict data: The data dictionary.
+        :returns Base: The object converted from the dictionary.
+        """
+        entity = cls()
 
 
 class TimeMixin(object):
